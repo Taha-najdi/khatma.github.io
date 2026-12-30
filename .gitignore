@@ -1,0 +1,21 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+.vercel
+server/data
+test-results
+playwright-report
+tests/.tmp
+tests/screenshots
+*.log
+.DS_Store
+# Clé privée du tunnel local srv.us : ne jamais la publier sur GitHub
+ops/srvus_key
+
+# Local Netlify folder
+.netlify
+
+# Jeton local de deploiement (ne jamais publier)
+.vercel-token
