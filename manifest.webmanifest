@@ -1,0 +1,19 @@
+{
+  "name": "ختمة · KHATMA",
+  "short_name": "ختمة",
+  "description": "منصتك لتنظيم ختمات القرآن الكريم فردياً وجماعياً",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f2e8",
+  "theme_color": "#0a3a29",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
