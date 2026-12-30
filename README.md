@@ -47,6 +47,17 @@ npm run dev
 
 ### Stable public URL (recommended): Vercel + Supabase (free)
 
+> **Live site: https://khatmas.vercel.app** — hosted on Vercel (project `khatmas`, team `tahanajdi018-3314s-projects`), with Supabase project `khatma` (`xzzkdosqkwxvwfsaujvi`, region chosen when the project was created). It stays online 24/7 even when this PC is off.
+>
+> To publish an update from this folder (the local `.vercel-token` file holds the deploy token, never commit it):
+>
+> ```powershell
+> $env:VERCEL_TOKEN = (Get-Content .vercel-token -Raw).Trim()
+> npx --yes vercel@latest deploy --prod --token $env:VERCEL_TOKEN --yes
+> ```
+>
+> Supabase Auth → URL Configuration is already set to Site URL `https://khatmas.vercel.app` with redirect URLs `https://khatmas.vercel.app/**`, `https://*-tahanajdi018-3314s-projects.vercel.app/**` and `http://localhost:5173/**`. Confirm email is off and Anonymous sign-ins are on.
+
 The srv.us link below depends on this PC being switched on. For a **permanent 24/7 URL** that does not depend on this machine, deploy the static frontend to **Vercel** and use a free **Supabase** project for accounts, database and realtime:
 
 1. **Create the Supabase project** (free): [supabase.com/dashboard](https://supabase.com/dashboard) → *New project*. Choose a name, a database password and the region closest to your users (e.g. Frankfurt `eu-central-1`).
@@ -76,6 +87,13 @@ VITE_SUPABASE_URL=https://<ref>.supabase.co VITE_SUPABASE_ANON_KEY=<anon-key> no
 It checks that the schema, RPCs, divisions seed and guest sign-in are reachable with the anon key. A `vercel.json` at the project root configures the SPA fallback (`/khatmas/...`, `/quran/...` deep links work on reload), long-term asset caching, the CSP (including Supabase, `everyayah.com` and `cdn.islamic.network`) and the other security headers.
 
 > The app uses the Supabase backend automatically when `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are present **at build time**; otherwise it falls back to the local Node/SQLite backend. Keep the local mode as a development and fallback option.
+
+**Vercel build checklist (if a deployment fails):**
+
+- The project is TypeScript + React (`.tsx`/`.ts` in `src/`). `tsconfig.json` includes `src` and `vite.config.ts`; `npm run build` runs `tsc --noEmit && vite build`.
+- `TS18003: No inputs were found in config file .../tsconfig.json (include: ["src"])` means the files Vercel checked out did not contain the `src/` folder (an incomplete/partial GitHub upload, a different branch/repository, or a wrong **Root Directory**). Push the complete repository, and in Vercel set **Root Directory** to the repository root (leave it empty / `./`), **Framework Preset** = Vite, **Install Command** = `npm ci`, **Build Command** = `npm run build`, **Output Directory** = `dist`.
+- `npm warn Unknown env config "cache-dir"` is not caused by this repository (there is no `.npmrc`); it is produced when an environment variable such as `NPM_CONFIG_CACHE_DIR` is set in the Vercel project. The valid npm variable is `NPM_CONFIG_CACHE` (no `_DIR`), or simply remove it — the warning is harmless.
+- `npm warn install-scripts: esbuild@... has an install script not yet covered by allowScripts` is resolved in `package.json` via the `allowScripts` field (pinned to the esbuild version in `package-lock.json`). If esbuild is upgraded later, run `npm install-scripts approve esbuild` to re-approve it.
 
 ### Temporary local link via srv.us (legacy — depends on this PC)
 
