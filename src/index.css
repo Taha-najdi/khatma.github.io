@@ -1,0 +1,724 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════ DESIGN TOKENS ═══════════════════════════
+   Every colour theme is a complete palette: page background, cards,
+   borders, text, accents, hero panels, shadows and (in dark mode) the
+   whole dark surface set change together — not just the accent hue.
+
+   Each palette family lives in two blocks (light + dark); the first
+   pair below is the default Emerald palette. */
+
+/* ── Emerald (default) ─────────────────────────────────────────────── */
+:root {
+  /* Light — warm cream paper, emerald accents, deep forest hero, gold */
+  --c-bg: 246 242 232;
+  --c-surface: 255 252 246;
+  --c-surface-2: 241 235 222;
+  --c-ink: 17 40 31;
+  --c-muted: 95 110 101;
+  --c-border: 226 217 201;
+  --c-brand: 18 96 67;
+  --c-brand-soft: 226 240 233;
+  --c-brand-600: 14 77 54;
+  --c-brand-700: 10 56 40;
+  --c-brand-900: 6 35 25;
+  --c-gold: 171 127 46;
+  --c-gold-soft: 245 234 210;
+  --c-danger: 185 58 48;
+  --c-success: 22 128 85;
+  --c-warning: 184 124 26;
+  --c-paper: 253 249 238;
+  --c-paper-ink: 28 36 30;
+  --c-hero-1: 13 70 50;
+  --c-hero-2: 10 53 39;
+  --c-hero-3: 6 37 27;
+  --c-hero-glow: 213 176 96;
+  --c-hero-accent: 30 120 88;
+  --shadow-color: 8 38 27;
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark — deep forest night */
+  --c-bg: 7 21 16;
+  --c-surface: 12 33 26;
+  --c-surface-2: 17 44 35;
+  --c-ink: 236 242 234;
+  --c-muted: 150 170 160;
+  --c-border: 28 62 49;
+  --c-brand: 54 173 126;
+  --c-brand-soft: 16 52 40;
+  --c-brand-600: 43 146 105;
+  --c-brand-700: 22 88 64;
+  --c-brand-900: 8 40 29;
+  --c-gold: 214 176 96;
+  --c-gold-soft: 48 41 24;
+  --c-danger: 236 112 100;
+  --c-success: 78 194 142;
+  --c-warning: 228 172 72;
+  --c-paper: 20 38 31;
+  --c-paper-ink: 240 236 222;
+  --shadow-color: 2 10 7;
+  color-scheme: dark;
+}
+
+/* ── Sapphire — cool pearl, royal blue, midnight hero ──────────────── */
+:root[data-palette='sapphire'] {
+  --c-bg: 238 243 251;
+  --c-surface: 251 253 255;
+  --c-surface-2: 225 234 247;
+  --c-ink: 15 29 52;
+  --c-muted: 86 103 129;
+  --c-border: 201 213 233;
+  --c-brand: 28 82 158;
+  --c-brand-soft: 218 232 251;
+  --c-brand-600: 21 63 128;
+  --c-brand-700: 15 47 100;
+  --c-brand-900: 9 29 64;
+  --c-gold: 164 122 48;
+  --c-gold-soft: 242 234 214;
+  --c-danger: 185 58 62;
+  --c-success: 18 122 116;
+  --c-warning: 186 126 28;
+  --c-paper: 252 250 244;
+  --c-paper-ink: 24 32 48;
+  --c-hero-1: 24 58 112;
+  --c-hero-2: 17 42 86;
+  --c-hero-3: 10 25 56;
+  --c-hero-glow: 210 190 138;
+  --c-hero-accent: 46 104 188;
+  --shadow-color: 12 28 60;
+  color-scheme: light;
+}
+.dark[data-palette='sapphire'] {
+  --c-bg: 7 13 27;
+  --c-surface: 12 22 43;
+  --c-surface-2: 18 32 60;
+  --c-ink: 232 239 250;
+  --c-muted: 145 162 190;
+  --c-border: 30 48 84;
+  --c-brand: 104 162 242;
+  --c-brand-soft: 17 38 74;
+  --c-brand-600: 78 138 224;
+  --c-brand-700: 44 92 166;
+  --c-brand-900: 12 30 64;
+  --c-gold: 212 178 112;
+  --c-gold-soft: 44 40 28;
+  --c-danger: 238 116 108;
+  --c-success: 72 190 164;
+  --c-warning: 228 174 78;
+  --c-paper: 20 32 56;
+  --c-paper-ink: 236 241 248;
+  --shadow-color: 1 5 16;
+  color-scheme: dark;
+}
+
+/* ── Plum — soft lilac, royal aubergine, velvet hero ───────────────── */
+:root[data-palette='plum'] {
+  --c-bg: 245 240 248;
+  --c-surface: 254 252 255;
+  --c-surface-2: 235 227 243;
+  --c-ink: 36 22 46;
+  --c-muted: 110 94 122;
+  --c-border: 221 209 232;
+  --c-brand: 112 58 134;
+  --c-brand-soft: 240 229 247;
+  --c-brand-600: 92 44 112;
+  --c-brand-700: 72 32 89;
+  --c-brand-900: 45 18 58;
+  --c-gold: 176 124 64;
+  --c-gold-soft: 246 232 220;
+  --c-danger: 190 58 76;
+  --c-success: 26 128 98;
+  --c-warning: 186 126 30;
+  --c-paper: 253 249 244;
+  --c-paper-ink: 34 26 40;
+  --c-hero-1: 76 36 94;
+  --c-hero-2: 55 25 72;
+  --c-hero-3: 34 15 50;
+  --c-hero-glow: 224 184 142;
+  --c-hero-accent: 126 62 156;
+  --shadow-color: 32 14 44;
+  color-scheme: light;
+}
+.dark[data-palette='plum'] {
+  --c-bg: 15 9 23;
+  --c-surface: 24 15 37;
+  --c-surface-2: 34 22 52;
+  --c-ink: 240 233 248;
+  --c-muted: 166 150 184;
+  --c-border: 58 38 82;
+  --c-brand: 204 154 234;
+  --c-brand-soft: 52 30 74;
+  --c-brand-600: 182 126 216;
+  --c-brand-700: 120 68 146;
+  --c-brand-900: 42 18 58;
+  --c-gold: 220 180 132;
+  --c-gold-soft: 48 38 32;
+  --c-danger: 238 116 132;
+  --c-success: 82 190 154;
+  --c-warning: 228 174 84;
+  --c-paper: 28 20 42;
+  --c-paper-ink: 242 235 246;
+  --shadow-color: 6 3 14;
+  color-scheme: dark;
+}
+
+/* ── Terracotta — desert sand, burnt clay, sunset hero ─────────────── */
+:root[data-palette='terracotta'] {
+  --c-bg: 249 241 232;
+  --c-surface: 255 252 248;
+  --c-surface-2: 244 231 219;
+  --c-ink: 48 28 20;
+  --c-muted: 122 98 88;
+  --c-border: 233 215 200;
+  --c-brand: 160 76 48;
+  --c-brand-soft: 250 233 224;
+  --c-brand-600: 134 58 34;
+  --c-brand-700: 106 43 24;
+  --c-brand-900: 66 25 14;
+  --c-gold: 168 116 36;
+  --c-gold-soft: 246 230 204;
+  --c-danger: 186 54 44;
+  --c-success: 24 124 94;
+  --c-warning: 190 124 24;
+  --c-paper: 254 250 242;
+  --c-paper-ink: 44 30 24;
+  --c-hero-1: 100 46 30;
+  --c-hero-2: 76 33 21;
+  --c-hero-3: 52 21 13;
+  --c-hero-glow: 228 184 124;
+  --c-hero-accent: 170 84 50;
+  --shadow-color: 46 20 12;
+  color-scheme: light;
+}
+.dark[data-palette='terracotta'] {
+  --c-bg: 22 13 9;
+  --c-surface: 34 21 16;
+  --c-surface-2: 46 30 23;
+  --c-ink: 246 238 230;
+  --c-muted: 180 158 146;
+  --c-border: 72 46 34;
+  --c-brand: 232 154 118;
+  --c-brand-soft: 64 36 25;
+  --c-brand-600: 216 128 92;
+  --c-brand-700: 158 78 50;
+  --c-brand-900: 58 26 16;
+  --c-gold: 222 180 118;
+  --c-gold-soft: 52 40 28;
+  --c-danger: 240 118 100;
+  --c-success: 86 190 148;
+  --c-warning: 232 176 84;
+  --c-paper: 34 24 19;
+  --c-paper-ink: 244 236 226;
+  --shadow-color: 8 3 2;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--c-border));
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv05';
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(var(--c-brand) / 0.22);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-gold));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input[type='time']::-webkit-calendar-picker-indicator,
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Latin display font when the interface is not Arabic */
+html:not([lang='ar']) .font-display {
+  font-family: 'Cormorant Garamond', Amiri, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ═══════════════════════════ UTILITIES ═══════════════════════════ */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-soft;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift hover:border-brand/30;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold;
+  }
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-line to-transparent;
+  }
+  .input-base {
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 shadow-sm transition-all duration-200 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10 disabled:opacity-60;
+  }
+  .label-base {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink/80;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2/70 px-3 py-1 text-xs font-medium text-ink/80;
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-line bg-surface-2 px-1.5 text-[10px] font-semibold text-muted;
+  }
+  .link {
+    @apply font-semibold text-brand underline-offset-4 transition-colors hover:text-brand-600 hover:underline;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-surface-2;
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(var(--c-ink) / 0.06), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ═══════════════════════════ SIGNATURE PATTERNS & GRADIENTS ═══════════════════════════ */
+.forest-panel {
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(var(--c-hero-glow) / 0.22) 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgb(var(--c-hero-accent) / 0.5) 0%, transparent 60%),
+    linear-gradient(155deg, rgb(var(--c-hero-1)) 0%, rgb(var(--c-hero-2)) 45%, rgb(var(--c-hero-3)) 100%);
+  color: #f4f0e4;
+}
+
+[dir='ltr'] .forest-panel {
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgb(var(--c-hero-glow) / 0.22) 0%, transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, rgb(var(--c-hero-accent) / 0.5) 0%, transparent 60%),
+    linear-gradient(155deg, rgb(var(--c-hero-1)) 0%, rgb(var(--c-hero-2)) 45%, rgb(var(--c-hero-3)) 100%);
+}
+
+.pattern-islamic {
+  position: relative;
+  isolation: isolate;
+}
+/* Geometric star lattice drawn as a mask tinted from the active palette,
+   so the pattern follows every colour theme instead of being fixed green. */
+.pattern-islamic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgb(var(--c-hero-glow));
+  opacity: 0.2;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M36 4 L42 15 L54 12 L51 24 L62 30 L51 36 L54 48 L42 45 L36 56 L30 45 L18 48 L21 36 L10 30 L21 24 L18 12 L30 15 Z'/%3E%3Crect x='25' y='19' width='22' height='22'/%3E%3Ccircle cx='36' cy='30' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M36 4 L42 15 L54 12 L51 24 L62 30 L51 36 L54 48 L42 45 L36 56 L30 45 L18 48 L21 36 L10 30 L21 24 L18 12 L30 15 Z'/%3E%3Crect x='25' y='19' width='22' height='22'/%3E%3Ccircle cx='36' cy='30' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: 72px 72px;
+  mask-size: 72px 72px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+.pattern-islamic-soft::before {
+  background-color: rgb(var(--c-brand));
+  opacity: 0.08;
+}
+.dark .pattern-islamic-soft::before {
+  background-color: rgb(var(--c-gold));
+  opacity: 0.1;
+}
+
+.gold-line {
+  background: linear-gradient(90deg, transparent, rgb(var(--c-gold) / 0.55), transparent);
+  height: 1px;
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #e7c987 0%, #c79a45 45%, #f0d89e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ornamental corner frame used on mushaf & feature cards */
+.ornate-frame {
+  position: relative;
+  border: 1px solid rgb(var(--c-gold) / 0.45);
+  box-shadow:
+    inset 0 0 0 4px rgb(var(--c-paper)),
+    inset 0 0 0 5px rgb(var(--c-gold) / 0.28),
+    0 18px 45px -20px rgb(var(--shadow-color) / 0.35);
+}
+
+/* ═══════════════════════════ MUSHAF / QURAN TYPOGRAPHY ═══════════════════════════ */
+.quran-text {
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  line-height: 2.15;
+  color: rgb(var(--c-paper-ink));
+  text-align: justify;
+  text-align-last: center;
+  word-spacing: 0.04em;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+/* Madinah-inspired Mushaf sheet: warm paper, soft gold wash, faint laid lines */
+.mushaf-page {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgb(var(--c-gold) / 0.1), transparent 62%),
+    radial-gradient(95% 75% at 50% 100%, rgb(var(--c-gold) / 0.07), transparent 66%),
+    repeating-linear-gradient(0deg, rgb(var(--c-paper-ink) / 0.014) 0 1px, transparent 1px 4px),
+    rgb(var(--c-paper));
+  color: rgb(var(--c-paper-ink));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.mushaf-sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(440px, 68vh, 920px);
+}
+
+.mushaf-sheet-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Four symmetrical eight-point rosettes at the corners of the Mushaf frame */
+.mushaf-corners {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23b08a46' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M24 4l4.6 10.2L39 9l-5.2 10.2L44 24l-10.2 4.8L39 39l-10.4-5.2L24 44l-4.6-10.2L9 39l5.2-10.2L4 24l10.2-4.8L9 9l10.4 5.2z'/%3E%3Crect x='17' y='17' width='14' height='14' transform='rotate(45 24 24)'/%3E%3Ccircle cx='24' cy='24' r='3.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position:
+    left 14px top 14px,
+    right 14px top 14px,
+    left 14px bottom 14px,
+    right 14px bottom 14px;
+  background-size: 26px 26px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .mushaf-corners {
+    background-position:
+      left 20px top 20px,
+      right 20px top 20px,
+      left 20px bottom 20px,
+      right 20px bottom 20px;
+    background-size: 34px 34px;
+  }
+}
+.dark .mushaf-corners {
+  filter: brightness(1.35) saturate(1.1);
+  opacity: 0.42;
+}
+
+.ayah-flow {
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  line-height: var(--quran-lh, 2.2);
+  font-size: var(--quran-size, 28px);
+  font-feature-settings: 'liga' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+  word-spacing: 0.045em;
+  max-width: 100%;
+}
+
+/* Ornamental ayah rosette (octagram outline) with Arabic-Indic number */
+.ayah-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.82em;
+  height: 1.82em;
+  margin: 0 0.14em;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b08a46' stroke-width='2'%3E%3Crect x='13' y='13' width='30' height='30' rx='3'/%3E%3Crect x='13' y='13' width='30' height='30' rx='3' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='10.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  color: rgb(var(--c-gold));
+  font-family: 'IBM Plex Sans Arabic', 'Amiri', sans-serif;
+  font-size: 0.48em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+  direction: ltr;
+  transform: translateY(-0.06em);
+}
+.dark .ayah-marker {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d6b060' stroke-width='2'%3E%3Crect x='13' y='13' width='30' height='30' rx='3'/%3E%3Crect x='13' y='13' width='30' height='30' rx='3' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='10.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.ayah-unit {
+  border-radius: 0.34em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.ayah-flow .ayah-end-hl {
+  background: rgb(var(--c-gold) / 0.18);
+  border-radius: 0.4em;
+  box-shadow: 0 0 0 2px rgb(var(--c-gold) / 0.18);
+  transition: background 0.6s ease;
+}
+
+.ayah-flow .ayah-playing {
+  background: rgb(var(--c-gold) / 0.15);
+  box-shadow: inset 0 -0.13em 0 rgb(var(--c-gold) / 0.55);
+  animation: ayah-glow 2.6s ease-in-out infinite;
+}
+.ayah-flow .ayah-playing.ayah-end-hl {
+  background: rgb(var(--c-gold) / 0.22);
+}
+@keyframes ayah-glow {
+  0%, 100% { background-color: rgb(var(--c-gold) / 0.12); }
+  50% { background-color: rgb(var(--c-gold) / 0.22); }
+}
+
+.basmala-band::before {
+  content: '۞';
+  display: block;
+  margin-bottom: 0.18em;
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-size: 0.5em;
+  line-height: 1;
+  color: rgb(var(--c-gold));
+  opacity: 0.75;
+}
+
+.surah-frame {
+  border: 1px solid rgb(var(--c-gold) / 0.55);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgb(var(--c-gold) / 0.16), rgb(var(--c-gold) / 0.045));
+  box-shadow:
+    inset 0 0 0 3px rgb(var(--c-paper)),
+    inset 0 0 0 4px rgb(var(--c-gold) / 0.28);
+  color: rgb(var(--c-paper-ink));
+}
+
+.mushaf-cartouche {
+  position: relative;
+}
+.mushaf-cartouche::before,
+.mushaf-cartouche::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 0.5em;
+  color: rgb(var(--c-gold) / 0.7);
+  transform: translateY(-50%);
+}
+.mushaf-cartouche::before {
+  inset-inline-start: 0.9em;
+}
+.mushaf-cartouche::after {
+  inset-inline-end: 0.9em;
+}
+
+.page-medallion {
+  border: 1px solid rgb(var(--c-gold) / 0.55);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgb(var(--c-gold) / 0.2), rgb(var(--c-gold) / 0.05));
+  box-shadow:
+    inset 0 0 0 2px rgb(var(--c-paper)),
+    inset 0 0 0 3px rgb(var(--c-gold) / 0.3);
+}
+
+/* ═══════════════════════════ QURAN AUDIO PLAYER ═══════════════════════════ */
+.reciter-medallion {
+  background: radial-gradient(circle at 30% 25%, rgb(34 128 94 / 0.95), rgb(8 47 34) 72%);
+  border: 1px solid rgb(214 176 96 / 0.65);
+  box-shadow:
+    inset 0 0 0 2px rgb(6 30 22 / 0.6),
+    0 4px 12px -4px rgb(0 0 0 / 0.5);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.reciter-medallion-active {
+  box-shadow:
+    inset 0 0 0 2px rgb(6 30 22 / 0.6),
+    0 0 0 2px rgb(214 176 96 / 0.42),
+    0 0 20px -2px rgb(214 176 96 / 0.6);
+}
+
+.audio-bar {
+  background:
+    radial-gradient(110% 140% at 0% 0%, rgb(214 176 96 / 0.15), transparent 55%),
+    linear-gradient(180deg, rgb(14 64 47) 0%, rgb(8 42 31) 58%, rgb(6 31 23) 100%);
+  border: 1px solid rgb(214 176 96 / 0.42);
+  color: #f4f0e4;
+}
+.audio-ctrl {
+  color: rgb(244 240 228 / 0.82);
+}
+.audio-ctrl:hover:not(:disabled) {
+  background-color: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.audio-sheet {
+  background-color: rgb(var(--c-surface));
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+}
+
+.audio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--c-gold)) 0%,
+    rgb(var(--c-gold) / 0.75) var(--pct, 0%),
+    rgb(var(--c-ink) / 0.12) var(--pct, 0%)
+  );
+  cursor: pointer;
+  outline-offset: 6px;
+}
+.audio-range:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.audio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f0d89e, #c79a45);
+  border: 2px solid rgb(var(--c-surface));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+}
+.audio-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f0d89e, #c79a45);
+  border: 2px solid rgb(var(--c-surface));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+}
+.audio-range::-moz-range-track {
+  background: transparent;
+}
+
+/* Subtle scrollbars */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-ink) / 0.16);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-ink) / 0.28);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+}
+
+/* Staggered reveal helper */
+.stagger > * {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.stagger > *:nth-child(8) { animation-delay: 0.3s; }
+.stagger > *:nth-child(9) { animation-delay: 0.34s; }
+.stagger > *:nth-child(10) { animation-delay: 0.38s; }
+.stagger > *:nth-child(n + 11) { animation-delay: 0.42s; }
+
+/* Page transition */
+.page-enter {
+  animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Reading progress line in header */
+.live-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+}
+.live-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgb(var(--c-success));
+  opacity: 0.5;
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.live-dot::after {
+  content: '';
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgb(var(--c-success));
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Hide number input spinners */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
